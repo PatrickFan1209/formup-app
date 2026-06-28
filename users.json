@@ -1,0 +1,27 @@
+{
+    "users": [
+        {
+            "username": "FAN",
+            "gender": "male",
+            "height": 183.0,
+            "weight": 90.0,
+            "age": 23,
+            "skeletalMuscle": 38.0,
+            "fatMass": 29.0,
+            "bf_ratio": 32.2,
+            "target": "強效減脂"
+        },
+        {
+            "username": "56",
+            "gender": "male",
+            "height": 178.0,
+            "weight": 72.5,
+            "age": 21,
+            "skeletalMuscle": 35.2,
+            "fatMass": 10.8,
+            "bf_ratio": 14.9,
+            "target": "精實雕刻"
+        }
+    ],
+    "messages": []
+}
