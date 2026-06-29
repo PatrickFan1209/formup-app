@@ -1,18 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 // ==========================================
-// 【強制連線雲端後端：讓手機 Vercel 筆直連到 Render】
+// 【終極死綁定：強制所有設備直接筆直連線雲端後端】
 // ==========================================
-const currentHost = window.location.hostname;
-
-// 如果你在電腦本地跑（localhost），就連本機；如果在手機（Vercel）上，就直接連 Render 後端！
-const API_BASE_URL = currentHost === 'localhost' || currentHost === '127.0.0.1' 
-  ? 'http://127.0.0.1:8000' 
-  : 'https://kingo-lqel.onrender.com';
-
-const WS_BASE_URL = currentHost === 'localhost' || currentHost === '127.0.0.1'
-  ? 'ws://127.0.0.1:8000'
-  : 'wss://kingo-lqel.onrender.com';
+// 不管是在 localhost 還是在 Vercel，一律直接連 Render！
+const API_BASE_URL = 'https://kingo-lqel.onrender.com';
+const WS_BASE_URL = 'wss://kingo-lqel.onrender.com';
 // ==========================================
 
 type Screen = 'welcome' | 'login_method' | 'upload_inbody' | 'app_main';
