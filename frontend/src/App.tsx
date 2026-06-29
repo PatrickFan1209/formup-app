@@ -1,21 +1,29 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 // ==========================================
-// 【全自動動態網址：不論手機用什麼網路都能直接連線】
+// 【強制連線雲端後端：讓手機 Vercel 筆直連到 Render】
 // ==========================================
 const currentHost = window.location.hostname;
-// 如果是用電腦本機測試就用 127.0.0.1，如果是手機連外網就會自動變穿透網址
+
+// 如果你在電腦本地跑（localhost），就連本機；如果在手機（Vercel）上，就直接連 Render 後端！
 const API_BASE_URL = currentHost === 'localhost' || currentHost === '127.0.0.1' 
   ? 'http://127.0.0.1:8000' 
-  : `${window.location.protocol}//${window.location.host}`;
+  : 'https://kingo-lqel.onrender.com';
 
 const WS_BASE_URL = currentHost === 'localhost' || currentHost === '127.0.0.1'
   ? 'ws://127.0.0.1:8000'
-  : `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`;
+  : 'wss://kingo-lqel.onrender.com';
 // ==========================================
 
 type Screen = 'welcome' | 'login_method' | 'upload_inbody' | 'app_main';
 type Tab = 'home' | 'circle' | 'upload' | 'profile';
+
+interface LiveNotification {
+  isOpen: boolean;
+  fromUser: string;
+  message: string;
+}
+
 
 interface LiveNotification {
   isOpen: boolean;
