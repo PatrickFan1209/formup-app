@@ -32,14 +32,13 @@ HEADERS = {
     "Prefer": "return=representation"
 }
 
-# 📋 你的專屬真實名單（自動去重處理）
 RAW_USER_LIST = [
     "A", "王承均", "吳冠霆", "黃琮盛", "林敬陞", "莊智宇", "莊智宇", "李協儒", "褚霖", "蔡昕宸", 
     "謝瑞山", "蔡承儒", "莊智宇", "李聖梧", "李育綸", "邱健銘", "莊智宇", "王菘邦", "李冠均", 
     "賴中得", "王睿群", "廖柏勛", "薛秩棋", "宋崇杰", "王睿群", "張智詠", "吳瑞銓", "陳禹辰", 
     "曾國翰", "涂子琰", "陳威仁"
 ]
-REAL_USER_LIST = list(set(RAW_USER_LIST)) # 自動去掉重複的莊智宇與王睿群
+REAL_USER_LIST = list(set(RAW_USER_LIST)) 
 
 # ==========================================
 # 📦 Pydantic 資料結構定義（絕不動到你原本的欄位）
@@ -325,7 +324,16 @@ async def register_user(payload: dict):
                 "history": [init_history_item]
             }
         }
-
+# =======================================================
+# 【新增：一鍵查看所有註冊與登入數據的 API】
+# =======================================================
+@app.get("/api/v1/all_users")
+async def get_all_users_data():
+    async with httpx.AsyncClient() as client:
+        res = await client.get(f"{SUPABASE_URL}/rest/v1/users", headers=HEADERS)
+        if res.status_code == 200:
+            return res.json()
+        return {"status": "error", "message": "無法取得資料庫數據"}
 # =======================================================
 # 2. 登入 API
 # =======================================================
